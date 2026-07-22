@@ -8,51 +8,49 @@
   <meta name="author" content="Angelito Viajero">
   <title>Angelito Viajero - Rutas de Senderismo</title>
   <style>
+    :root{
+      --bg-page: #f5f5f5;
+      --primary-1: #667eea;
+      --primary-2: #764ba2;
+      --accent: #2446db;
+      --nav-bg: #6b752e;
+      --card-bg: #ffffff;
+      --muted-text: #555;
+      --danger: #e74c3c;
+      --badge-bg: #667eea;
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
-    header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; text-align: center; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-page); }
+    header { background: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 100%); color: white; padding: 2rem; text-align: center; }
     header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
     .tagline { font-size: 0.9rem; font-style: italic; opacity: 0.9; }
-    nav { background: #333; padding: 1rem; text-align: center; position: sticky; top: 0; z-index: 100; }
+    nav { background: var(--nav-bg); padding: 1rem; text-align: center; position: sticky; top: 0; z-index: 100; }
     nav a { color: white; margin: 0 1.5rem; text-decoration: none; font-weight: bold; transition: 0.3s; }
-    nav a:hover { color: #667eea; }
+    nav a:hover { color: var(--primary-1); }
     .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-    .banner-hero { background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><path fill="%23667eea" d="M0,200 Q300,100 600,200 T1200,200 L1200,400 L0,400 Z" opacity="0.1"/></svg>'); background-size: cover; padding: 3rem 0; text-align: center; color: white; margin-bottom: 2rem; border-radius: 8px; }
+    .banner-hero { background: linear-gradient(135deg, rgba(102,126,234,0.85), rgba(118,75,162,0.85)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><path fill="%23667eea" d="M0,200 Q300,100 600,200 T1200,200 L1200,400 L0,400 Z" opacity="0.1"/></svg>'); background-size: cover; padding: 3rem 0; text-align: center; color: white; margin-bottom: 2rem; border-radius: 8px; }
     .banner-hero h2 { font-size: 2rem; margin-bottom: 0.5rem; }
     .banner-hero p { font-size: 1.1rem; }
-    .ruta-card { background: white; padding: 1.5rem; margin: 1.5rem 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: 0.3s; }
+    .ruta-card { background: var(--card-bg); padding: 1.5rem; margin: 1.5rem 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: 0.3s; }
     .ruta-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.2); transform: translateY(-5px); }
-    .ruta-card h3 { color: #667eea; margin-bottom: 0.5rem; font-size: 1.5rem; }
+    .ruta-card h3 { color: var(--primary-1); margin-bottom: 0.5rem; font-size: 1.5rem; }
     .ruta-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
     .info-item { background: #f9f9f9; padding: 0.8rem; border-radius: 5px; border-left: 4px solid #667eea; }
-    .info-item strong { color: #667eea; }
-    .descripcion { margin-top: 1rem; color: #555; line-height: 1.6; }
-    .precio { background: #667eea; color: white; padding: 0.8rem; border-radius: 5px; font-weight: bold; text-align: center; margin-top: 1rem; font-size: 1.3rem; }
-    .btn-reserva { background: #764ba2; color: white; padding: 0.8rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; margin-top: 1rem; width: 100%; }
-    .btn-reserva:hover { background: #667eea; transform: scale(1.02); }
-    .facturacion { background: white; padding: 2rem; border-radius: 8px; margin: 2rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    .facturacion h2 { color: #667eea; margin-bottom: 1rem; }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; color: #333; font-weight: bold; margin-bottom: 0.5rem; }
-    .form-group input, .form-group select { width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
-    .form-group input:focus, .form-group select:focus { outline: none; border-color: #667eea; box-shadow: 0 0 5px rgba(102, 126, 234, 0.3); }
-    .btn-facturar { background: #667eea; color: white; padding: 1rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; width: 100%; }
-    .btn-facturar:hover { background: #764ba2; transform: scale(1.02); }
+    .info-item strong { color: var(--primary-1); }
+    .descripcion { margin-top: 1rem; color: var(--muted-text); line-height: 1.6; }
+    .precio { background: var(--primary-1); color: white; padding: 0.8rem; border-radius: 5px; font-weight: bold; text-align: center; margin-top: 1rem; font-size: 1.3rem; }
+    .btn-reserva { background: var(--primary-2); color: white; padding: 0.8rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; margin-top: 1rem; width: 100%; }
+    .btn-reserva:hover { background: var(--primary-1); transform: scale(1.02); }
+    .badge { display: inline-block; background: var(--badge-bg); color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; margin-right: 0.5rem; margin-top: 0.5rem; }
+    .btn-facturar { background: var(--primary-1); color: white; padding: 1rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; width: 100%; }
+    .btn-facturar:hover { background: var(--primary-2); transform: scale(1.02); }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary-1); box-shadow: 0 0 5px rgba(102, 126, 234, 0.25); }
     .rutas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0; }
     .footer-section { background: white; padding: 2rem; border-radius: 8px; margin: 2rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
     footer { background: #333; color: white; text-align: center; padding: 2rem; margin-top: 2rem; }
     footer a { color: #667eea; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    .badge { display: inline-block; background: #667eea; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; margin-right: 0.5rem; margin-top: 0.5rem; }
-    .estadisticas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; }
-    .stat-box { background: white; padding: 1.5rem; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    .stat-box h3 { color: #667eea; font-size: 2rem; }
-    .stat-box p { color: #666; }
-    .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0; }
-    .galeria-item { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    .galeria-item img { width: 100%; height: 200px; object-fit: cover; }
-    .galeria-item p { padding: 1rem; text-align: center; color: #666; }
-    .mapa { width: 100%; height: 400px; border-radius: 8px; margin: 2rem 0; }
     @media (max-width: 768px) {
       .estadisticas { grid-template-columns: repeat(2, 1fr); }
       header h1 { font-size: 1.8rem; }
@@ -124,7 +122,7 @@
     </section>
 
     <section id="rutas">
-      <h2 style="text-align: center; color: #667eea; margin-bottom: 2rem;">📍 Nuestras Rutas</h2>
+      <h2 style="text-align: center; color: #2446db; margin-bottom: 2rem;">📍 Nuestras Rutas</h2>
       
       <div class="rutas-grid">
         <div class="ruta-card">
@@ -267,7 +265,7 @@
 
     <section id="facturacion" class="facturacion">
       <h2>💳 Facturación Electrónica</h2>
-      <form onsubmit="generarFactura(event)">
+      <form id="formularioFactura" onsubmit="generarFactura(event)">
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
           <div class="form-group">
             <label>Nombre Completo *</label>
@@ -303,7 +301,7 @@
         <div class="form-group">
           <label>Rutas Seleccionadas</label>
           <div id="rutasSeleccionadas" style="background: #f9f9f9; padding: 1rem; border-radius: 5px; min-height: 80px;">
-            <p style="color: #999;">No hay rutas seleccionadas. Selecciona rutas arriba para agregarlas.</p>
+            <p style="color: #eee9e9;">No hay rutas seleccionadas. Selecciona rutas arriba para agregarlas.</p>
           </div>
         </div>
 
@@ -316,14 +314,14 @@
     </section>
 
     <section id="contacto" style="margin-top: 3rem; background: white; padding: 2rem; border-radius: 8px; text-align: center;">
-      <h2 style="color: #667eea; margin-bottom: 1rem;">📱 Síguenos</h2>
+      <h2 style="color: #1D2B4F; margin-bottom: 1rem;">📱 Síguenos</h2>
       <p>
         <a href="https://www.youtube.com/c/AngelitoViajero" target="_blank" style="margin: 0 0.5rem;">YouTube</a> | 
         <a href="https://www.facebook.com/angelitoviajero" target="_blank" style="margin: 0 0.5rem;">Facebook</a> | 
         <a href="https://www.instagram.com/angelitoviajero_" target="_blank" style="margin: 0 0.5rem;">Instagram</a> | 
         <a href="https://www.tiktok.com/@angelitoviajero_" target="_blank" style="margin: 0 0.5rem;">TikTok</a>
       </p>
-      <p style="margin-top: 1rem; color: #666;">📧 <strong>angeltenelema2020@gmail.com</strong></p>
+      <p style="margin-top: 1rem; color: #BFA36F">📧 <strong>angeltenelema2020@gmail.com</strong></p>
     </section>
   </div>
 
@@ -332,33 +330,71 @@
     <p style="margin-top: 0.5rem; font-size: 0.9rem;">Documentación de rutas de senderismo y turismo de aventura en Ecuador</p>
   </footer>
 
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
+    // Configuración de EmailJS
+    const EMAILJS_PUBLIC_KEY = "AQUI_TU_PUBLIC_KEY";
+    const EMAILJS_SERVICE_ID = "AQUI_TU_SERVICE_ID";
+    const EMAILJS_TEMPLATE_ID = "AQUI_TU_TEMPLATE_ID";
+
+    let emailjsInicializado = false;
     let rutasCarrito = [];
+
+    function inicializarEmailJS() {
+      if (emailjsInicializado) return true;
+
+      const configurado =
+        EMAILJS_PUBLIC_KEY &&
+        EMAILJS_PUBLIC_KEY !== "AQUI_TU_PUBLIC_KEY" &&
+        EMAILJS_SERVICE_ID &&
+        EMAILJS_SERVICE_ID !== "AQUI_TU_SERVICE_ID" &&
+        EMAILJS_TEMPLATE_ID &&
+        EMAILJS_TEMPLATE_ID !== "AQUI_TU_TEMPLATE_ID";
+
+      if (!configurado) {
+        console.warn("EmailJS no está configurado aún.");
+        return false;
+      }
+
+      try {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+        emailjsInicializado = true;
+        console.log("✅ EmailJS inicializado correctamente");
+        return true;
+      } catch (error) {
+        console.error("Error al inicializar EmailJS:", error);
+        return false;
+      }
+    }
 
     function agregarRuta(nombre, precio) {
       rutasCarrito.push({ nombre, precio });
       actualizarCarrito();
       alert(`✅ ${nombre} agregada al carrito`);
-      document.getElementById('facturacion').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById("facturacion").scrollIntoView({ behavior: "smooth" });
     }
 
     function actualizarCarrito() {
-      const contenedor = document.getElementById('rutasSeleccionadas');
+      const contenedor = document.getElementById("rutasSeleccionadas");
       const total = rutasCarrito.reduce((sum, ruta) => sum + ruta.precio, 0);
-      
+
       if (rutasCarrito.length === 0) {
-        contenedor.innerHTML = '<p style="color: #999;">No hay rutas seleccionadas. Selecciona rutas arriba para agregarlas.</p>';
+        contenedor.innerHTML =
+          '<p style="color: #999;">No hay rutas seleccionadas. Selecciona rutas arriba para agregarlas.</p>';
       } else {
-        contenedor.innerHTML = rutasCarrito.map((ruta, index) => 
-          `<div style="display: flex; justify-content: space-between; padding: 0.5rem; border-bottom: 1px solid #ddd;">
-            <span>${ruta.nombre}</span>
-            <strong>$${ruta.precio.toFixed(2)}</strong>
-            <button onclick="eliminarRuta(${index})" style="background: #e74c3c; color: white; border: none; padding: 0.3rem 0.6rem; border-radius: 3px; cursor: pointer;">Eliminar</button>
-          </div>`
-        ).join('');
+        contenedor.innerHTML = rutasCarrito
+          .map(
+            (ruta, index) =>
+              `<div style="display: flex; justify-content: space-between; padding: 0.5rem; border-bottom: 1px solid #ddd;">
+                <span>${ruta.nombre}</span>
+                <strong>$${ruta.precio.toFixed(2)}</strong>
+                <button onclick="eliminarRuta(${index})" style="background: #e74c3c; color: white; border: none; padding: 0.3rem 0.6rem; border-radius: 3px; cursor: pointer;">Eliminar</button>
+              </div>`
+          )
+          .join("");
       }
-      
-      document.getElementById('totalPago').textContent = total.toFixed(2);
+
+      document.getElementById("totalPago").textContent = total.toFixed(2);
     }
 
     function eliminarRuta(index) {
@@ -366,49 +402,156 @@
       actualizarCarrito();
     }
 
-    function generarFactura(event) {
+    async function generarFactura(event) {
       event.preventDefault();
-      
+
       if (rutasCarrito.length === 0) {
-        alert('⚠️ Debe seleccionar al menos una ruta');
+        alert("⚠️ Debe seleccionar al menos una ruta");
         return;
       }
 
-      const nombre = document.getElementById('nombre').value;
-      const cedula = document.getElementById('cedula').value;
-      const email = document.getElementById('email').value;
+      const nombre = document.getElementById("nombre").value.trim();
+      const cedula = document.getElementById("cedula").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (!nombre || !cedula || !email) {
+        alert("⚠️ Todos los campos son obligatorios");
+        return;
+      }
+
       const total = rutasCarrito.reduce((sum, ruta) => sum + ruta.precio, 0);
 
       const factura = {
         numero: Math.floor(Math.random() * 1000000),
-        fecha: new Date().toLocaleDateString('es-ES'),
+        fecha: new Date().toLocaleDateString("es-ES"),
         cliente: nombre,
         cedula: cedula,
         email: email,
         rutas: rutasCarrito,
         total: total,
-        ruc: '1790123456001'
+        ruc: "1790123456001"
       };
 
-      console.log('📄 Factura Generada:', factura);
-      
-      alert(`✅ Factura #${factura.numero} generada exitosamente\n\nCliente: ${nombre}\nTotal: $${total.toFixed(2)}\n\nSe enviará un comprobante a: ${email}`);
-      
-      // Aquí puedes enviar la factura a un servidor
+      console.log("📄 Factura Generada:", factura);
+
+      // Descargar JSON
       descargarFacturaJSON(factura);
+
+      // Enviar por correo
+      const enviado = await enviarFacturaPorCorreo(factura);
+
+      if (enviado) {
+        alert(`✅ Factura #${factura.numero} generada y enviada a ${email}`);
+        rutasCarrito = [];
+        actualizarCarrito();
+        document.getElementById("formularioFactura").reset();
+      } else {
+        alert(`⚠️ Factura #${factura.numero} generada localmente.\nNo se pudo enviar por correo. Verifica la configuración de EmailJS.`);
+      }
     }
 
     function descargarFacturaJSON(factura) {
       const dataStr = JSON.stringify(factura, null, 2);
-      const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-      
+      const dataUri = "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
+
       const exportFileDefaultName = `factura_${factura.numero}.json`;
-      
-      const linkElement = document.createElement('a');
-      linkElement.setAttribute('href', dataUri);
-      linkElement.setAttribute('download', exportFileDefaultName);
+
+      const linkElement = document.createElement("a");
+      linkElement.setAttribute("href", dataUri);
+      linkElement.setAttribute("download", exportFileDefaultName);
       linkElement.click();
+
+      console.log("📥 Factura descargada:", exportFileDefaultName);
     }
+
+    async function enviarFacturaPorCorreo(factura) {
+      const correoCliente = factura.email;
+
+      if (!correoCliente) {
+        console.warn("No hay correo del cliente");
+        return false;
+      }
+
+      if (!inicializarEmailJS()) {
+        console.warn("EmailJS no está configurado");
+        return false;
+      }
+
+      const rutasTexto = factura.rutas
+        .map((r) => `• ${r.nombre}: $${r.precio.toFixed(2)}`)
+        .join("<br>");
+
+      const templateParams = {
+        to_email: correoCliente,
+        subject: `Factura #${factura.numero} - Angelito Viajero`,
+        message: `Hola ${factura.cliente}, tu factura ha sido generada correctamente.`,
+        nombre_cliente: factura.cliente,
+        numero_factura: factura.numero,
+        fecha_factura: factura.fecha,
+        total_factura: `$${factura.total.toFixed(2)}`,
+        rutas_factura: rutasTexto
+      };
+
+      try {
+        const response = await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          templateParams
+        );
+        console.log("✅ Correo enviado exitosamente:", response);
+        return true;
+      } catch (error) {
+        console.error("❌ Error al enviar el correo:", error);
+        return false;
+      }
+    }
+
+    function cargarEstadisticas() {
+      const contenedor = document.getElementById("stats-container");
+      contenedor.innerHTML = "";
+
+      estadisticas.forEach((item) => {
+        const card = document.createElement("div");
+        card.classList.add("stat-card");
+
+        card.innerHTML = `
+          <h3 class="stat-number">${item.numero}</h3>
+          <p class="stat-label">${item.etiqueta}</p>
+        `;
+
+        contenedor.appendChild(card);
+      });
+    }
+
+    // Lista de imágenes de la galería (nombres de archivo en assets/images)
+    const GALERIA_images = [
+      { src: "assets/images/pallatanga.jpg", caption: "Volcán El Altar" },
+      { src: "assets/images/cotopaxi.jpg", caption: "Volcán Cotopaxi" },
+      { src: "assets/images/limoncocha.jpg", caption: "Limoncocha" },
+      { src: "assets/images/yaguarcocha.jpg", caption: "Yaguarcocha" }
+    ];
+
+    function renderGaleria() {
+      const cont = document.getElementById("galeria-grid");
+      if (!cont) return;
+
+      cont.innerHTML = GALERIA_images
+        .map(img => `
+          <div class="galeria-item">
+            <div class="overlay">
+              <img loading="lazy" src="${img.src}" alt="${img.caption}">
+              <div class="caption">${img.caption}</div>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    // Actualizar el listener para cargar todo al inicio
+    document.addEventListener("DOMContentLoaded", function () {
+      cargarEstadisticas();
+      renderGaleria();
+      actualizarCarrito && actualizarCarrito();
+    });
   </script>
 </body>
 </html>
